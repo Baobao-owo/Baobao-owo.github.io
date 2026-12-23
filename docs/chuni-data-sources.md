@@ -314,3 +314,11 @@
 - `byId`: 按 musicId 一条，共 292 条；字段 `title/attr/stars/designer/from`。
 - 星数来自 `Music.xml` 的 `starDifType`（1/3/5/7/9 → ☆1..5），属性来自 `worldsEndTagName`。
 - 列表里每张 WE 谱单独成行，唯一键 `曲名|wid`；全库行数 2278，其中 WE 行 284。
+
+
+## Mate 2.50 新包（2026-12-23）
+
+- `option` 新增 A102/A103/A110/A111/A112（动态枚举，本次包名又是新的）。mate id 总数 2314。
+- 9 首新曲：3018 PEACE BREAKER、3076 Blur ℃ircuit、3077 EVERYTHING I CAN LAYER、3078 星界のプレアデス、3080 The Cursed Doll、3081 oboro、3082 Glitter-Glitter、3083 Zitronectar、3084 Earthly Light（releaseDate 20261112 / 20261126）。
+- 之前 hidden 的 10 首也全有 XML 了（3065–3068、3070–3075），已解除隐藏并补全数据。
+- 8005/8033/8147/8157 是 A300 的 WE 空壳，level 0，不要当成新曲。

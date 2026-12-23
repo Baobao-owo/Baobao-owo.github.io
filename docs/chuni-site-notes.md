@@ -656,3 +656,17 @@ P-KATSU、天天天国地獄国 (feat. ななひら & P丸様。)、さっきゅ
 - 与站内 6908 张已有物量比对：按 T_JUDGE 直接取字段后，43 张有差异（部分只是 slide/air ±1 的归类口径；大的如《投影》advanced 356→700、Inpaqq expert 1516→1491、sølips advanced 1201→1205；《偏愛》expert 的 tap/hold 原本写反）。用户拍板「以 c2s 为准」，已全部覆盖；注意 T_JUDGE_TAP 已含 CHR、T_JUDGE_AIR 已含 AHD，不要再相加。
 - 补了 4 张真的空的：風呂入るプロファイル 的 B/A/E/M（469/975/1055/1777）。
 - 修了一个更严重的问题：`chuni-song.ejs` 的称号表格假设 `titlesZh` 每行都是数组，遇到字符串行就 `r.forEach is not a function`，Hexo 仍写出 0 字节文件，导致 932 个曲目页是空的。模板改成 `(Array.isArray(r) ? r : [String(r)])`，并给 `titleKinds` 加空值保护；重建后 0 错误、0 空页。
+
+
+### 10.34 Mate 新包导入流程（2026-12-23）
+
+新曲包到位后按这个顺序走：
+
+1. 重扫 `tools/fetch/scan_music_xml.mjs` → `_tmp/game/music-xml.json`；与站点 1855 首 + 删除曲 297 对账，找出「站内无此曲」和「旧的 10 首 hidden 现在有 XML 了」。
+2. 扫这些 id 的 c2s：新写 `_tmp/scan_target_c2s.py` → `_tmp/target-c2s.json`（每条带 CREATOR、T_JUDGE、path）。物量公式：`tap=TAP+CHR, hold=HLD, slide=SLD, air=AIR+AHD, flick=FLK, total=ALL`；定数用 XML level+levelDecimal（levelDecimal≥50 加 `+`）；bpm 用 c2s 的 `BPM_DEF` 首值。
+3. `_tmp/import_mate_new.py`：把 hidden 曲补齐（删 hidden、version=Mate、release、bpm、定数、c2s 谱师与物量），新增曲按同结构追加；封面 DDS→webp 存 `source/assets/img/chuni-new/`，`chuni_ids.json` 补 title→musicId。
+4. `source/assets/data/designers.json` 的 `songs` 键按 NFKC 归一后的标题写；**已有记录也要整条覆盖**（只补缺失键的话，旧记录里缺的 b/a 会导致 kn=0）。新 c2s 署名查 `chuni_designer_alias.json` 得到 who；who 既不在 designers 也不在 loose 的，追加到 loose（页面「其他名义」与筛选）。
+5. 预览：用 Marisa 前端 vite 5199 + puppeteer 截图（同 `tools/previews/render_new_previews.mjs` 的渲染段），不走 Release 时直接把 webp 写到 `source/assets/chuni/preview/<musicId>_<diffIdx>.webp`；生成器会优先用 `chuni_previews.json`，没有则回退本地文件。本次 19 首 77 张全在本地，`_tmp/render_local_previews.mjs`。
+6. `npm run clean && npm run build`，核对 `public/chuni-songs.json` 行数（本次 2268→2287，hidden 0）、新曲页面的 preview img 路径、designers 的 kn 标志。本次新增 3018/3076/3077/3078/3080–3084 共 9 首，解除隐藏 3065/3066/3067/3068/3070/3071/3072/3073/3074/3075 共 10 首。
+
+新曲没有 wiki 介绍（chuni_extra 只有 P-KATSU），介绍区为空。
