@@ -14,6 +14,7 @@
 | 日服 Mate 本体曲 | `D:\SDHD - CHUNITHM Mate\HDD\data\A000\music` | 1699 首 | `musicXXXX/` 下有 `Music.xml` + `XXXX_00.c2s`…`_04.c2s` + 曲绘 dds |
 | 日服 Mate 删除曲 | `D:\SDHD - CHUNITHM Mate\HDD\bin\option\A300\music` | 529 首 | A300 补充包，见第 2 节；与本体 ID 重叠仅 6 首 |
 | 日服 Mate 其他补充包 | `D:\SDHD - CHUNITHM Mate\HDD\bin\option\` | A001 / A071–A074 / A081 / A091–A093 / AKOP | 活动、联动、旧版本增量 |
+| 日服 Mate PLUS 补充资源（2026-12-27 拿到，部分） | `D:\matep\SDHD` | data 1668 + `bin\option\A001` 129 个 Music.xml | 版本 2.55（Mate PLUS）；只有 A001 有 option，A002–A010 空；**不是全量**，站内 26 个 id 不在 dump，不能据此删曲 |
 | 国服 X-VERSE 本体 | `D:\XVX\HDD\data\A000\music` | 1595 首 | 和 Mate 重叠 1584 首；Mate 比它多 115 首 |
 | 国服 X-VERSE 补充包 | `D:\XVX\HDD\bin\option\` | A001 / A241–A242 / A250–A252 / A260–A262 / A270–A272 / A281–A283 / A291–A293 / A300–A302 | 其中 A300 为 519 首（旧版排序），A301 7 首、A302 5 首 |
 | 自制包（与删曲无关） | `D:\SDHD - CHUNITHM Mate\自制包\A999_260731_mate.zip` | 53 个条目 | 内容是 `A999/battleRatingRange` 等评级区间数据，**不含曲目**，别拿它当删曲包 |
@@ -240,6 +241,8 @@
 5. **chuni_ids.json 的值是字符串**（`'9'`），比较前先 `Number()`。
 6. **WE 伪条目**：`chuni.json` 里有 153 条 `(WE) 曲名` 的行，WE 谱删掉后会显示成 rm，看起来像「删除曲变多」，实际总数 2152 没变。
 7. **预览 key 是 `<musicId>_<difficulty>`**，文件名是 4 位 id + 2 位难度（`0242_00.c2s` → key `242_0`），正则要写 `\d{1,2}`，别写单个 `\d`。
+8. **Mate PLUS 部分包的坑（2026-12-27）**：`Music.xml` 的 `<level>` 只有数字不带 `+`（`dec≥50` 自己补）；`tools/fetch/scan_music_xml.mjs` 不解析 bpm，要用 c2s 的 `BPM_DEF` 首值（3107 It Go = 320.474，取整 320）；`The Metaverse -First story of the SeelischTact-` 有普通曲和 WE-only 两条同名记录，按标题取会拿错，定数对账要用 `chuni_ids` 反查 + 难度筛；首次 diff 1923 条是 `12+` vs `12` 的标签噪声，真正数值变动 76 条（`_tmp/matep-const-real.txt`）。来源是部分包，站内有 26 个 id 不在 dump，不能当删曲。
+
 
 ## 12. 待定项（2026-11-15 记录）
 

@@ -670,3 +670,15 @@ P-KATSU、天天天国地獄国 (feat. ななひら & P丸様。)、さっきゅ
 6. `npm run clean && npm run build`，核对 `public/chuni-songs.json` 行数（本次 2268→2287，hidden 0）、新曲页面的 preview img 路径、designers 的 kn 标志。本次新增 3018/3076/3077/3078/3080–3084 共 9 首，解除隐藏 3065/3066/3067/3068/3070/3071/3072/3073/3074/3075 共 10 首。
 
 新曲没有 wiki 介绍（chuni_extra 只有 P-KATSU），介绍区为空。
+
+### 10.35 Mate PLUS（v2 2.55，2026-12-10）版本更新（2026-12-27）
+
+- 资源 `D:\matep\SDHD` 是部分包：data 1668 首 + `bin\option\A001` 120 首可读（1668+120=1788 id）。站内 1864 首里有 26 个 id 不在 dump，不能据此删曲；A002–A010 全空。
+- 新版本 30 首 = 27 首普通新曲（3096,3097,3099,3100,3101,3102,3103,3104,3105,3106,3107,3108,3109,3110,3111,3112,3114,3115,3116,3119,3120,3121,3122,3131,3187,3188,3195）+ 3 首 WE（8336 ウニ / 8337 ハイファイ☆デイズ / 8338 玩具狂奏曲 -終焉-，进 `chuni_we.byId`，不进 chuni.json）。版本表追加 `{key:'Mate PLUS', abbr:'Mate+', release:'2026-12-10'}`；`updated` 改 2026-12-10。
+- 定数：以 `_tmp/matep-const-real.txt` 为准（76 处数值变化、0 处丢谱面）；`internal`/`internalValue`/`level` 一起改。`level` 要用 XML 的 `level` + `dec≥50` 的 `+` 重算，不能拿 scanner 的裸数字直接比。
+- c2s：`_tmp/matep-c2s.json` 共 112 张（27 首 std + 3115 的 ULTIMA + 3 张 WE）。物量公式同 10.34；BPM 用 `BPM_DEF` 首值取整。
+- 新曲谱师：`Vs.じゃこレモン→じゃこレモン`、`救済のじゃこレモン→じゃこレモン`、`サファ太@maimaiは人生→サファ太`、`ミストルティン＠ツクヨミ→ミストルティン`、`9番 ライト ミニミ→ミニミライト`、`Jack ＋ イノシカ提灯→Jack × イノシカ提灯` 写进 alias；`Lemon Ave.`/`GOTHIC LEMON` 暂不归并，进 loose；WE 的 8336/8337 按原文进 loose，不写 songs（没有普通谱）。
+- 数据文件：新 27 首 `id` 是曲名（同站内约定），`chuni_ids.json[title]=id`；designers.json `songs` 键用 NFKC 小写；`chuni_we.byId` 加 3 条（delJP 0，delCN 1 暂定——国服数据里没有，后续再核）；封面 DDS→`source/assets/img/chuni-new/<md5(title)[:10]>.webp`。
+- 预览：`_tmp/render_matep_previews.mjs`（Marisa vite 5199 + puppeteer，写入 `source/assets/chuni/preview/<id>_<diff>.webp`）；本次 112 张全部生成（可 env `PORT/FROM/TO` 切片并行，别开 3 个以上 vite 否则可能挂）。本地 fallback 先生效，之后补 `chuni_previews.json` manifest 时再对齐。
+- 构建：`npm run clean && npm run build` → 3285 files（labels/loose/预览 全部加完后的最终数），`public/chuni-songs.json` 2317 行（2287 → 2317，+30）。新曲 CN 侧 `chuni_cn_diffs` 无记录，`regions.intl=false`。
+- 未做/待办：新 30 首 wiki 介绍还没补（等有空再抓）；WE 8336/8337/8338 的国服存活状态待落雪快照核。
