@@ -501,14 +501,14 @@
 				<a class="map-back" href="/categories/中二节奏/">← 返回 中二节奏</a>
 				<h2 class="chuni-guide-title">曲目导览</h2>
 				<div class="chuni-guide-meta">
-					<span id="chuni-total">—</span> 首 · 数据更新 2026-11-12
+					<span id="chuni-total">—</span> 首 · 数据更新 2026-12-10
 				</div>
 			</div>
 
 			<div class="chuni-toolbar">
 				<div class="chuni-toolbar-main">
 					<div class="chuni-seg" id="chuni-version">
-						<button type="button" class="chuni-seg-btn active" data-version="all">日服<span class="chuni-seg-sub"> MATE</span></button>
+						<button type="button" class="chuni-seg-btn active" data-version="all">日服<span class="chuni-seg-sub"> MATE+</span></button>
 						<button type="button" class="chuni-seg-btn" data-version="cn">国服<span class="chuni-seg-sub"> 2027</span></button>
 					</div>
 					<select id="chuni-cat" class="chuni-select">
@@ -590,7 +590,7 @@
 
 <script>
 (function () {
-	var VERSION_KEYS = ["CHUNITHM","CHUNITHM PLUS","AIR","AIR PLUS","STAR","STAR PLUS","AMAZON","AMAZON PLUS","CRYSTAL","CRYSTAL PLUS","PARADISE","PARADISE LOST","CHUNITHM NEW","CHUNITHM NEW PLUS","SUN","SUN PLUS","LUMINOUS","LUMINOUS PLUS","VERSE","X-VERSE","X-VERSE-X","Mate"];
+	var VERSION_KEYS = ["CHUNITHM","CHUNITHM PLUS","AIR","AIR PLUS","STAR","STAR PLUS","AMAZON","AMAZON PLUS","CRYSTAL","CRYSTAL PLUS","PARADISE","PARADISE LOST","CHUNITHM NEW","CHUNITHM NEW PLUS","SUN","SUN PLUS","LUMINOUS","LUMINOUS PLUS","VERSE","X-VERSE","X-VERSE-X","Mate","Mate PLUS"];
 	var CN_VERSIONS = ["CHUNITHM","CHUNITHM PLUS","AIR","AIR PLUS","STAR","STAR PLUS","AMAZON","AMAZON PLUS","CRYSTAL","CRYSTAL PLUS","PARADISE","PARADISE LOST","CHUNITHM NEW","CHUNITHM NEW PLUS","SUN","SUN PLUS","LUMINOUS","LUMINOUS PLUS","VERSE","X-VERSE","X-VERSE-X"];
 	var PAGE_SIZE = 50;
 	var state = { version: 'all', qt: '', qa: '', cat: 'all', designer: '', designerRaw: '', designerDiff: ['b', 'a', 'e', 'm', 'u'], collab: false, solo: false, levels: [], stars: [], sort: 'version', dir: -1, removed: false, hideRemoved: true, we: false, page: 1 };
@@ -1127,7 +1127,7 @@
 				var val = useCn ? sh.cn : sh.iv;
 				var html = badge(val, d);
 				if (state.version === 'cn' && sh.cn == null) {
-					html = html.replace('<span ', '<span title="暂无国服数据，显示的是 MATE 定数" ');
+					html = html.replace('<span ', '<span title="暂无国服数据，显示的是 MATE PLUS 定数" ');
 				}
 				return html;
 			}).join('');
